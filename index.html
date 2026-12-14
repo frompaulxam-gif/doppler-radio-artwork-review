@@ -7,9 +7,9 @@
     <meta name="referrer" content="no-referrer" />
     <meta
       name="description"
-      content="Six sample portraits and the Doppler Radio resident artwork generated from each one. Compare the full Story and centred feed crop."
+      content="Six sample portraits and the Doppler Radio show artwork generated from each one. Compare the full Story and centred feed crop."
     />
-    <title>Doppler Radio · Resident artwork preview</title>
+    <title>Doppler Radio · Show artwork preview</title>
     <style>
       * {
         box-sizing: border-box;
@@ -299,7 +299,7 @@
     </header>
     <main>
       <div class="head" id="top" style="scroll-margin-top: 110px">
-        <h1>Resident artwork</h1>
+        <h1>Show artwork</h1>
         <div class="modes" role="group" aria-label="Compare crops">
           <button data-mode="pair" aria-pressed="true">Before / after</button
           ><button data-mode="story" aria-pressed="false">Story</button
@@ -308,7 +308,7 @@
         </div>
       </div>
       <p id="guide">
-        The same sample name and monthly slot appear on all six posters.
+        The same sample name and show date and time appear on all six posters.
       </p>
       <div id="grid"></div>
       <noscript>Enable JavaScript to compare the six portraits.</noscript>
@@ -316,9 +316,9 @@
         <strong>Design notes</strong>
         <p>
           We tested the generator with six fictional DJ portraits, using the
-          same name and monthly slot to make the different crops easy to
+          same name and show date and time to make the different crops easy to
           compare. The code converts each photo to black and white, adjusts the
-          framing and adds the stacked Doppler Radio logo and show details.
+          framing and adds the stacked Doppler Radio logo and show details. We used the photo controls to fine-tune examples 01 and 06.
         </p>
         <p>
           The full Story measures 1080 × 1920. The logo and type stay inside the
@@ -341,7 +341,7 @@
       names.forEach((name, i) => {
         const n = "0" + (i + 1),
           src = n + "-photo.png",
-          dest = n + "-story.png?v=stacked";
+          dest = n + "-story.png?v=dated";
         q("#grid").insertAdjacentHTML(
           "beforeend",
           `<figure id="dj${n}"><div class="labels"><span>Before</span><span>After</span></div><div class="pictures"><a class="photo" href="${src}"><img decoding="async" loading="${i === 0 ? "eager" : "lazy"}" src="${src}" alt="${name} colour input"></a><a class="story" href="${dest}"><img decoding="async" loading="${i === 0 ? "eager" : "lazy"}" src="${dest}" alt="${name} generated artwork"></a></div><figcaption>${n} · ${name}</figcaption><div class="links"><a href="${src}">Colour photo</a><a href="${dest}" download>Save PNG</a></div></figure>`,
