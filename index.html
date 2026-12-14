@@ -318,7 +318,7 @@
           We tested the generator with six fictional DJ portraits, using the
           same name and monthly slot to make the different crops easy to
           compare. The code converts each photo to black and white, adjusts the
-          framing and adds the Doppler Radio wordmark and show details.
+          framing and adds the stacked Doppler Radio logo and show details.
         </p>
         <p>
           The full Story measures 1080 × 1920. The logo and type stay inside the
@@ -341,7 +341,7 @@
       names.forEach((name, i) => {
         const n = "0" + (i + 1),
           src = n + "-photo.png",
-          dest = n + "-story.png";
+          dest = n + "-story.png?v=stacked";
         q("#grid").insertAdjacentHTML(
           "beforeend",
           `<figure id="dj${n}"><div class="labels"><span>Before</span><span>After</span></div><div class="pictures"><a class="photo" href="${src}"><img decoding="async" loading="${i === 0 ? "eager" : "lazy"}" src="${src}" alt="${name} colour input"></a><a class="story" href="${dest}"><img decoding="async" loading="${i === 0 ? "eager" : "lazy"}" src="${dest}" alt="${name} generated artwork"></a></div><figcaption>${n} · ${name}</figcaption><div class="links"><a href="${src}">Colour photo</a><a href="${dest}" download>Save PNG</a></div></figure>`,
