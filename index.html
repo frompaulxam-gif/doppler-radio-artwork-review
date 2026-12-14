@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Six sample portraits and the Doppler Radio resident artwork generated from each one. Compare the full Story and centred feed crop."
+    />
+    <title>Doppler Radio · Resident artwork preview</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        font:
+          16px/1.4 -apple-system,
+          BlinkMacSystemFont,
+          Arial,
+          sans-serif;
+        color: #171717;
+        background: #f6f6f4;
+      }
+      body {
+        margin: 0;
+      }
+      a,
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+        text-underline-offset: 3px;
+        cursor: pointer;
+      }
+      header,
+      nav,
+      .modes,
+      .head,
+      .links,
+      figcaption {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: #fff;
+        border-bottom: 1px solid #ddd;
+        flex-wrap: wrap;
+        padding: 14px 4vw;
+        font-size: 0.91rem;
+      }
+      header strong {
+        font-size: 1.17rem;
+        letter-spacing: -0.04em;
+      }
+      select {
+        background: #fff;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        padding: 7px;
+      }
+      main {
+        max-width: 1230px;
+        padding: 0 3vw 60px;
+        margin: auto;
+      }
+      .head {
+        margin: 25px 0 8px;
+        flex-wrap: wrap;
+      }
+      h1 {
+        font-size: 1.8rem;
+        letter-spacing: -0.045em;
+        margin: 0;
+      }
+      p {
+        font-size: 0.96rem;
+        color: #555;
+        margin: 6px 0 20px;
+      }
+      .modes {
+        gap: 2px;
+        border-radius: 8px;
+        background: #e7e7e4;
+        padding: 3px;
+      }
+      button {
+        border: 0;
+        border-radius: 6px;
+        padding: 8px 14px;
+        background: transparent;
+        font-size: 0.92rem;
+      }
+      button[aria-pressed="true"] {
+        background: #fff;
+        box-shadow: 0 1px 3px #0002;
+        font-weight: 600;
+      }
+      button:hover {
+        background: #ffffff9c;
+      }
+      #grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 29px 19px;
+      }
+      figure {
+        margin: 0;
+        scroll-margin-top: 95px;
+      }
+      .pictures {
+        display: flex;
+        gap: 6px;
+      }
+      .pictures a {
+        width: 100%;
+        aspect-ratio: 9/16;
+        display: block;
+        background: #000;
+        min-width: 0;
+      }
+      .pictures img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      [data-view="story"] .photo,
+      [data-view="feed"] .photo,
+      [data-view="photo"] .story {
+        display: none;
+      }
+      [data-view="feed"] .pictures a {
+        aspect-ratio: 4/5;
+      }
+      [data-view="pair"] main {
+        max-width: min(
+          1080px,
+          calc(clamp(580px, 112.5svh - 266px, 928px) + 6vw)
+        );
+      }
+      [data-view="pair"] #grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 38px;
+        margin-top: 20px;
+      }
+      .labels,
+      [data-view="pair"] #guide {
+        display: none;
+      }
+      [data-view="pair"] .labels,
+      [data-view="pair"] .pictures {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(7px, 1.2vw, 16px);
+      }
+      .labels {
+        margin-bottom: 7px;
+        font-weight: 600;
+        font-size: 0.94rem;
+      }
+      [data-view="pair"] figcaption {
+        display: flex;
+        gap: 8px;
+      }
+      [data-view="pair"] small {
+        width: auto;
+      }
+      [data-view="pair"] .pictures img {
+        object-fit: contain;
+      }
+      @media (max-width: 440px) {
+        .modes button {
+          padding: 8px 5px;
+          font-size: 0.8rem;
+        }
+      }
+      figcaption {
+        font-size: 1rem;
+        margin: 10px 0 4px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      figcaption a {
+        font-size: 0.87rem;
+        font-weight: 500;
+        letter-spacing: 0;
+      }
+      .links {
+        justify-content: start;
+        font-size: 0.84rem;
+        color: #545454;
+        gap: 12px;
+      }
+      small {
+        color: #626262;
+        font-size: 0.82rem;
+      }
+      footer {
+        margin-top: 28px;
+        scroll-margin-top: 105px;
+      }
+      :focus-visible {
+        outline: 3px solid #167bff;
+        outline-offset: 3px;
+      }
+      @media (max-width: 920px) {
+        #grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        nav {
+          flex-wrap: wrap;
+        }
+        header {
+          gap: 7px;
+        }
+        .links {
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+        figcaption {
+          display: grid;
+          gap: 3px;
+        }
+      }
+      @media (max-width: 680px) {
+        main {
+          padding: 0 13px 30px;
+        }
+        header {
+          padding: 9px 13px;
+          font-size: 0.81rem;
+        }
+        header strong {
+          font-size: 1rem;
+        }
+        nav {
+          width: 100%;
+          gap: 6px;
+        }
+        select {
+          max-width: 125px;
+          padding: 5px;
+        }
+        .head {
+          margin-top: 18px;
+          gap: 10px;
+        }
+        h1 {
+          font-size: 1.55rem;
+        }
+        button {
+          padding: 8px 10px;
+          font-size: 0.86rem;
+        }
+        .modes {
+          width: 100%;
+        }
+        #grid {
+          gap: 22px 10px;
+        }
+        [data-view="pair"] #grid {
+          gap: 26px;
+          margin-top: 16px;
+        }
+        .labels {
+          font-size: 0.87rem;
+        }
+        figcaption {
+          font-size: 0.93rem;
+        }
+        .links {
+          font-size: 0.8rem;
+        }
+        small {
+          width: 100%;
+        }
+        p {
+          font-size: 0.89rem;
+        }
+      }
+    </style>
+  </head>
+  <body data-view="pair">
+    <header>
+      <strong>Doppler Radio</strong>
+      <nav>
+        <a href="#top">Compare</a><a href="#run">Design notes</a
+        ><select aria-label="Jump to a photo or PNG">
+          <option value="">Open file</option>
+        </select>
+      </nav>
+    </header>
+    <main>
+      <div class="head" id="top" style="scroll-margin-top: 110px">
+        <h1>Resident artwork</h1>
+        <div class="modes" role="group" aria-label="Compare crops">
+          <button data-mode="pair" aria-pressed="true">Before / after</button
+          ><button data-mode="story" aria-pressed="false">Story</button
+          ><button data-mode="feed" aria-pressed="false">Feed 4:5</button
+          ><button data-mode="photo" aria-pressed="false">Colour</button>
+        </div>
+      </div>
+      <p id="guide">
+        The same sample name and monthly slot appear on all six posters.
+      </p>
+      <div id="grid"></div>
+      <noscript>Enable JavaScript to compare the six portraits.</noscript>
+      <footer id="run">
+        <strong>Design notes</strong>
+        <p>
+          We tested the generator with six fictional DJ portraits, using the
+          same name and monthly slot to make the different crops easy to
+          compare. The code converts each photo to black and white, adjusts the
+          framing and adds the Doppler Radio wordmark and show details.
+        </p>
+        <p>
+          The full Story measures 1080 × 1920. The logo and type stay inside the
+          centred 1080 × 1350 feed crop. These previews use Helvetica Neue
+          Medium while we confirm the licence for Helvetica Neue LT Std 65
+          Medium.
+        </p>
+      </footer>
+    </main>
+    <script>
+      const names = [
+        "Red booth",
+        "Record shop",
+        "Blue lights",
+        "Radio studio",
+        "Festival",
+        "Vinyl set",
+      ];
+      const q = (s) => document.querySelector(s);
+      names.forEach((name, i) => {
+        const n = "0" + (i + 1),
+          src = n + "-photo.png",
+          dest = n + "-story.png";
+        q("#grid").insertAdjacentHTML(
+          "beforeend",
+          `<figure id="dj${n}"><div class="labels"><span>Before</span><span>After</span></div><div class="pictures"><a class="photo" href="${src}"><img decoding="async" loading="${i === 0 ? "eager" : "lazy"}" src="${src}" alt="${name} colour input"></a><a class="story" href="${dest}"><img decoding="async" loading="${i === 0 ? "eager" : "lazy"}" src="${dest}" alt="${name} generated artwork"></a></div><figcaption>${n} · ${name}</figcaption><div class="links"><a href="${src}">Colour photo</a><a href="${dest}" download>Save PNG</a></div></figure>`,
+        );
+        q("select").add(new Option(n + " " + name + " · Photo", src));
+        q("select").add(new Option(n + " " + name + " · Story", dest));
+      });
+      q("select").onchange = (e) => {
+        if (e.target.value) location.href = e.target.value;
+      };
+      const initial = q("#guide").textContent;
+      for (const b of document.querySelectorAll("button"))
+        b.onclick = () => {
+          document.body.dataset.view = b.dataset.mode;
+          for (const t of document.querySelectorAll("button"))
+            t.setAttribute("aria-pressed", String(t === b));
+          q("#guide").textContent =
+            {
+              feed: "The centre 1080 × 1350 of each Story. Save PNG downloads the full Story.",
+              photo: "The six fictional colour portraits before processing.",
+            }[b.dataset.mode] || initial;
+        };
+    </script>
+  </body>
+</html>
